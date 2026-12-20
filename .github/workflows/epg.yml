@@ -1,0 +1,22 @@
+name: Guia Espana
+on:
+  schedule:
+    - cron: '30 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  epg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python epg_es.py
+      - run: |
+          git config user.name "gv-epg"
+          git config user.email "gv-epg@users.noreply.github.com"
+          git add guide_es.json
+          git commit -m "guia" || echo "sin cambios"
+          git push
